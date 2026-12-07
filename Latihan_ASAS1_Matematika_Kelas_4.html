@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Latihan Soal ASAS 1 - Matematika Kelas 4</title>
+<style>
+  :root {
+    --primary: #F97316;
+    --primary-dark: #EA580C;
+    --secondary: #2563EB;
+    --secondary-dark: #1D4ED8;
+    --accent: #10B981;
+    --accent-dark: #059669;
+    --purple: #7C3AED;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --success: #059669;
+    --success-bg: #ECFDF5;
+    --danger: #DC2626;
+    --danger-bg: #FEF2F2;
+    --border: #E2E8F0;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #FFEDD5 0%, #DBEAFE 50%, #F3E8FF 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* FRACTION DISPLAY */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    font-weight: 800;
+    line-height: 1.05;
+    font-size: 0.92em;
+  }
+  .frac .num {
+    border-bottom: 2px solid currentColor;
+    padding: 0 4px 1px;
+  }
+  .frac .den {
+    padding: 1px 4px 0;
+  }
+
+  /* START SCREEN */
+  .start-card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 28px 22px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    text-align: center;
+    border: 4px solid var(--primary);
+    margin: auto 0;
+    animation: popIn 0.4s ease-out;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .badge-top {
+    display: inline-block;
+    background: var(--secondary);
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+  }
+
+  .headline-main {
+    margin: 0;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .headline-main .line1 {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--purple);
+    letter-spacing: 1.5px;
+  }
+
+  .headline-main .line2 {
+    display: block;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--primary-dark);
+    margin: 4px 0;
+  }
+
+  .headline-main .line3 {
+    display: block;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--secondary-dark);
+  }
+
+  .headline-sub {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #FFF7ED;
+    border-radius: 14px;
+    border: 2px dashed var(--primary);
+    font-weight: 800;
+    font-size: 14.5px;
+    color: #9A3412;
+  }
+
+  .headline-year {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .info-pills {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+
+  .pill {
+    background: #F1F5F9;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+  }
+
+  .form-group {
+    text-align: left;
+    margin-bottom: 14px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    font-size: 16px;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus {
+    border-color: var(--primary);
+  }
+
+  .btn-start {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 0 var(--secondary-dark);
+    transition: transform 0.1s;
+    margin-top: 8px;
+  }
+
+  .btn-start:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--secondary-dark);
+  }
+
+  /* QUIZ HEADER */
+  .quiz-header {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    position: sticky;
+    top: 8px;
+    z-index: 50;
+    border: 2px solid #E2E8F0;
+  }
+
+  .student-badge {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+    max-width: 44%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .student-badge span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .timer-box {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 2px solid #FDE68A;
+    padding: 6px 10px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timer-box.warning {
+    background: #FEF2F2;
+    color: #DC2626;
+    border-color: #FCA5A5;
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  .btn-map {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 20px 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    margin-bottom: 84px;
+    border-top: 6px solid var(--primary);
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .q-num-badge {
+    background: var(--secondary);
+    color: white;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 5px 12px;
+    border-radius: 12px;
+  }
+
+  .q-type-badge {
+    background: #FFEDD5;
+    color: #C2410C;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 10px;
+  }
+
+  .q-topic-tag {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+    background: #F8FAFC;
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+
+  .stimulus-box {
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .stim-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 13.5px;
+    background: white;
+  }
+  .stim-table th, .stim-table td {
+    border: 1.5px solid #CBD5E1;
+    padding: 8px;
+    text-align: left;
+  }
+  .stim-table th {
+    background: #EFF6FF;
+    color: #1E40AF;
+  }
+
+  .q-text {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.65;
+    margin-bottom: 16px;
+    color: #1E293B;
+  }
+
+  /* OPTIONS PG & PG KOMPLEKS */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--secondary);
+    background: #EFF6FF;
+  }
+
+  .option-btn.selected {
+    border-color: var(--secondary);
+    background: #DBEAFE;
+    color: #1E3A8A;
+  }
+
+  .opt-letter {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 10px;
+    background: white;
+    border: 2px solid #CBD5E1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--secondary-dark);
+  }
+
+  .option-btn.selected .opt-letter {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    color: white;
+  }
+
+  .option-btn.correct {
+    border-color: var(--success) !important;
+    background: var(--success-bg) !important;
+    color: #065F46 !important;
+  }
+
+  .option-btn.correct .opt-letter {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--danger) !important;
+    background: var(--danger-bg) !important;
+    color: #991B1B !important;
+  }
+
+  .option-btn.wrong .opt-letter {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+  }
+
+  /* TEXT INPUTS (ISIAN & URAIAN) */
+  .text-inputs-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .input-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .input-row label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  .answer-input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid #CBD5E1;
+    border-radius: 14px;
+    font-size: 15.5px;
+    font-weight: 600;
+    outline: none;
+    background: #F8FAFC;
+  }
+
+  .answer-input:focus {
+    border-color: var(--primary);
+    background: white;
+  }
+
+  .answer-input:disabled {
+    background: #F1F5F9;
+    color: #334155;
+  }
+
+  .btn-check {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: var(--accent);
+    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--accent-dark);
+    margin-top: 8px;
+  }
+
+  /* FEEDBACK BOX */
+  .feedback-box {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 16px;
+    animation: popIn 0.25s ease-out;
+  }
+
+  .feedback-box.correct {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+  }
+
+  .feedback-box.wrong {
+    background: var(--danger-bg);
+    border: 2px solid var(--danger);
+  }
+
+  .fb-title {
+    font-size: 17px;
+    font-weight: 900;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feedback-box.correct .fb-title { color: #065F46; }
+  .feedback-box.wrong .fb-title { color: #991B1B; }
+
+  .fb-exp {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1E293B;
+  }
+
+  /* BOTTOM NAVIGATION */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 10px 14px;
+    box-shadow: 0 -4px 18px rgba(0,0,0,0.08);
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    z-index: 60;
+    border-top: 2px solid #E2E8F0;
+  }
+
+  .nav-inner {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 13px 10px;
+    border: none;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .btn-prev {
+    background: #F1F5F9;
+    color: #334155;
+  }
+
+  .btn-prev:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-finish {
+    background: #F59E0B;
+    color: #451A03;
+  }
+
+  .btn-next {
+    background: var(--secondary);
+    color: white;
+  }
+
+  /* MODAL OVERLAY */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+    backdrop-filter: blur(3px);
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: white;
+    border-radius: 24px;
+    padding: 22px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: popIn 0.25s ease-out;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .btn-close {
+    background: #F1F5F9;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .map-item {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 2px solid #E2E8F0;
+    background: #F8FAFC;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .map-item.current {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 2px #93C5FD;
+  }
+
+  .map-item.answered-correct {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+  }
+
+  .map-item.answered-wrong {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+  }
+
+  .map-legend {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 4px;
+  }
+
+  .confirm-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .btn-review {
+    flex: 1;
+    padding: 13px;
+    border-radius: 14px;
+    border: 2px solid #CBD5E1;
+    background: white;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  .btn-confirm-yes {
+    flex: 1;
+    padding: 13px;
+    border-radius: 14px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* RESULT SCREEN */
+  .result-card {
+    background: white;
+    border-radius: 24px;
+    padding: 26px 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    text-align: center;
+    border: 4px solid var(--primary);
+    margin-bottom: 20px;
+  }
+
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 100%);
+    margin: 14px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+    border: 5px solid white;
+  }
+
+  .score-val {
+    font-size: 40px;
+    font-weight: 900;
+    color: #451A03;
+    line-height: 1;
+  }
+
+  .score-lbl {
+    font-size: 12px;
+    font-weight: 800;
+    color: #78350F;
+    margin-top: 4px;
+  }
+
+  .result-info {
+    background: #F8FAFC;
+    border-radius: 16px;
+    padding: 14px;
+    margin: 14px 0;
+    text-align: left;
+    font-size: 14.5px;
+  }
+
+  .result-info div {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed #E2E8F0;
+  }
+
+  .result-info div:last-child {
+    border-bottom: none;
+  }
+
+  .stat-boxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .stat-box {
+    padding: 14px;
+    border-radius: 16px;
+    font-weight: 800;
+  }
+
+  .stat-box.benar {
+    background: var(--success-bg);
+    color: #065F46;
+    border: 2px solid var(--success);
+  }
+
+  .stat-box.salah {
+    background: var(--danger-bg);
+    color: #991B1B;
+    border: 2px solid var(--danger);
+  }
+
+  .stat-num {
+    font-size: 26px;
+    display: block;
+  }
+
+  .btn-toggle-review {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 16px;
+    background: var(--purple);
+    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+    text-align: left;
+  }
+
+  .review-item {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    border-left: 6px solid #CBD5E1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  .review-item.ok { border-left-color: var(--success); }
+  .review-item.no { border-left-color: var(--danger); }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HALAMAN AWAL -->
+  <div id="start-screen" class="start-card">
+    <div class="badge-top">ASESMEN SUMATIF AKHIR SEMESTER GANJIL • KURIKULUM MERDEKA</div>
+    <h1 class="headline-main">
+      <span class="line1">APLIKASI SEDERHANA</span>
+      <span class="line2">LATIHAN SOAL ASAS 1</span>
+      <span class="line3">SEKOLAH DASAR</span>
+    </h1>
+    <div class="headline-sub">
+      Kelas : 4 (Empat) • Matematika
+    </div>
+    <div class="headline-year">
+      Tahun Ajaran 2026/2027
+    </div>
+
+    <div class="info-pills">
+      <span class="pill">🧮 35 Soal Lengkap</span>
+      <span class="pill">⏱️ 120 Menit</span>
+      <span class="pill">🔊 Umpan Balik Otomatis</span>
+    </div>
+
+    <div class="form-group">
+      <label for="input-nama">Nama Lengkap :</label>
+      <input type="text" id="input-nama" placeholder="Masukkan nama lengkapmu..." autocomplete="off">
+    </div>
+
+    <div class="form-group">
+      <label for="input-kelas">Kelas :</label>
+      <input type="text" id="input-kelas" value="4" placeholder="Contoh: 4A / 4B" autocomplete="off">
+    </div>
+
+    <button class="btn-start" onclick="startQuiz()">🚀 MULAI MENGERJAKAN</button>
+  </div>
+
+  <!-- HALAMAN KUIS -->
+  <div id="quiz-screen" class="hidden">
+    <div class="quiz-header">
+      <div class="student-badge">
+        <span id="disp-nama">Siswa</span>
+        <span id="disp-kelas">Kelas 4</span>
+      </div>
+      <div class="header-controls">
+        <div id="timer-display" class="timer-box">02:00:00</div>
+        <button class="btn-map" onclick="openMap()">🗺️ Peta (<span id="answered-count">0</span>/35)</button>
+      </div>
+    </div>
+
+    <div id="question-container" class="question-card">
+      <!-- Konten soal dirender oleh JavaScript -->
+    </div>
+
+    <div class="bottom-nav">
+      <div class="nav-inner">
+        <button id="btn-prev" class="nav-btn btn-prev" onclick="prevQuestion()">⬅️ Sebelumnya</button>
+        <button class="nav-btn btn-finish" onclick="openConfirm()">🏁 Selesai</button>
+        <button id="btn-next" class="nav-btn btn-next" onclick="nextQuestion()">Berikutnya ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN HASIL -->
+  <div id="result-screen" class="hidden">
+    <div class="result-card">
+      <div class="badge-top" style="background: var(--success);">HASIL LATIHAN ASAS 1</div>
+      <h2 style="margin: 6px 0; font-size: 22px;">Hebat, Kamu Telah Menyelesaikan Latihan!</h2>
+
+      <div class="score-circle">
+        <span id="final-score" class="score-val">0</span>
+        <span class="score-lbl">NILAI AKHIR</span>
+      </div>
+
+      <div class="result-info">
+        <div><strong>Nama Lengkap</strong> <span id="res-nama">-</span></div>
+        <div><strong>Kelas</strong> <span id="res-kelas">-</span></div>
+        <div><strong>Mata Pelajaran</strong> <span>Matematika</span></div>
+      </div>
+
+      <div class="stat-boxes">
+        <div class="stat-box benar">
+          <span id="res-benar" class="stat-num">0</span>
+          Jawaban Benar
+        </div>
+        <div class="stat-box salah">
+          <span id="res-salah" class="stat-num">0</span>
+          Jawaban Salah
+        </div>
+      </div>
+
+      <button class="btn-toggle-review" onclick="toggleReview()">📖 Lihat Pembahasan Lengkap Seluruh Soal</button>
+    </div>
+
+    <div id="full-review-container" class="review-list hidden"></div>
+  </div>
+
+</div>
+
+<!-- MODAL PETA NOMOR SOAL -->
+<div id="map-modal" class="modal-overlay" onclick="if(event.target===this) closeMap()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>🗺️ Peta Nomor Soal (1 - 35)</h3>
+      <button class="btn-close" onclick="closeMap()">✕</button>
+    </div>
+    <div id="map-grid" class="map-grid"></div>
+    <div class="map-legend">
+      <span><i class="legend-dot" style="background:var(--success)"></i>Benar</span>
+      <span><i class="legend-dot" style="background:var(--danger)"></i>Salah</span>
+      <span><i class="legend-dot" style="background:#CBD5E1"></i>Belum</span>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL KONFIRMASI SELESAI -->
+<div id="confirm-modal" class="modal-overlay">
+  <div class="modal-box" style="text-align:center;">
+    <div style="font-size:46px; margin-bottom:8px;">🤔</div>
+    <h3 style="margin:0 0 8px; font-size:19px;">Konfirmasi Pengumpulan</h3>
+    <p style="margin:0; font-size:15.5px; color:#334155; font-weight:600;">
+      Apakah anda yakin akan mengumpulkan jawaban?
+    </p>
+    <p id="unanswered-note" style="font-size:13px; color:var(--danger); font-weight:700; margin-top:8px;"></p>
+    <div class="confirm-actions">
+      <button class="btn-review" onclick="closeConfirm()">Teliti Jawaban Lagi</button>
+      <button class="btn-confirm-yes" onclick="finishQuiz()">Yakin</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================= HELPER PECAHAN =================
+function frac(n, d) {
+  return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+}
+
+// ================= WEB AUDIO API SOUND EFFECTS =================
+let audioCtx = null;
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function playSound(isCorrect) {
+  try {
+    initAudio();
+    const now = audioCtx.currentTime;
+    if (isCorrect) {
+      const freqs = [523.25, 659.25, 783.99];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, now + idx * 0.1);
+        gain.gain.setValueAtTime(0.22, now + idx * 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.1);
+        osc.stop(now + idx * 0.1 + 0.26);
+      });
+    } else {
+      const freqs = [329.63, 261.63];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(f, now + idx * 0.15);
+        gain.gain.setValueAtTime(0.15, now + idx * 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.15 + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.15);
+        osc.stop(now + idx * 0.15 + 0.26);
+      });
+    }
+  } catch (e) {}
+}
+
+// ================= DATA 35 SOAL SESUAI KISI-KISI MATEMATIKA KELAS 4 =================
+const questions = [
+  // --- PILIHAN GANDA (1 - 15) ---
+  {
+    no: 1,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Bilangan • Bilangan Cacah Sampai 10.000 • L1',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:22px; font-weight:900; color:#1E40AF;">
+      8.409
+    </div>`,
+    question: 'Lambang bilangan pada kotak di atas dibaca ....',
+    options: [
+      'delapan ribu empat ratus sembilan',
+      'delapan ribu empat puluh sembilan',
+      'delapan ribu empat ratus sembilan puluh',
+      'delapan ratus empat puluh sembilan'
+    ],
+    answer: 0,
+    explanation: 'Angka 8 menempati ribuan (8.000), angka 4 menempati ratusan (400), angka 0 menempati puluhan (0), dan angka 9 menempati satuan (9). Jadi dibaca "delapan ribu empat ratus sembilan".'
+  },
+  {
+    no: 2,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Bilangan • Bilangan Cacah Sampai 10.000 • L1',
+    stimulus: `<div class="stimulus-box">
+      Sebuah bilangan terdiri atas:<br>
+      • <strong>6 ribuan</strong><br>
+      • <strong>0 ratusan</strong><br>
+      • <strong>7 puluhan</strong><br>
+      • <strong>5 satuan</strong>
+    </div>`,
+    question: 'Lambang bilangan yang terbentuk dari susunan nilai tempat di atas adalah ....',
+    options: ['6.075', '6.705', '6.750', '6.057'],
+    answer: 0,
+    explanation: '6 ribuan = 6.000, 0 ratusan = 0, 7 puluhan = 70, dan 5 satuan = 5. Jika digabungkan menjadi 6.000 + 0 + 70 + 5 = 6.075.'
+  },
+  {
+    no: 3,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Bilangan • Bilangan Cacah Sampai 10.000 • L2',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-weight:800; font-size:17px;">
+      4.520 &nbsp; ; &nbsp; 4.250 &nbsp; ; &nbsp; 4.502 &nbsp; ; &nbsp; 4.205
+    </div>`,
+    question: 'Urutan bilangan di atas dari yang <strong>terkecil ke terbesar</strong> adalah ....',
+    options: [
+      '4.205 ; 4.250 ; 4.502 ; 4.520',
+      '4.250 ; 4.205 ; 4.502 ; 4.520',
+      '4.520 ; 4.502 ; 4.250 ; 4.205',
+      '4.205 ; 4.502 ; 4.250 ; 4.520'
+    ],
+    answer: 0,
+    explanation: 'Semua angka ribuan sama (4). Bandingkan ratusan: 200 lebih kecil dari 500. Antara 4.205 dan 4.250, yang terkecil 4.205. Antara 4.502 dan 4.520, yang terkecil 4.502. Jadi urutannya: 4.205 ; 4.250 ; 4.502 ; 4.520.'
+  },
+  {
+    no: 4,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Bilangan • Bilangan Cacah Sampai 10.000 • L2',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:19px; font-weight:800;">
+      7.425 − 3.648 = ....
+    </div>`,
+    question: 'Hasil operasi pengurangan bilangan cacah di atas adalah ....',
+    options: ['3.777', '3.877', '3.787', '4.777'],
+    answer: 0,
+    explanation: 'Dengan pengurangan bersusun: 5 − 8 pinjam 1 puluhan menjadi 15 − 8 = 7; 1 − 4 pinjam 1 ratusan menjadi 11 − 4 = 7; 3 − 6 pinjam 1 ribuan menjadi 13 − 6 = 7; 6 − 3 = 3. Hasilnya adalah 3.777.'
+  },
+  {
+    no: 5,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Bilangan • Bilangan Cacah Sampai 10.000 • L2',
+    stimulus: `<div class="stimulus-box">
+      Sebuah toko buku memiliki <strong>24 rak</strong>. Setiap rak berisi <strong>18 buku cerita</strong>.
+    </div>`,
+    question: 'Hasil perkalian <strong>24 × 18</strong> untuk menentukan jumlah seluruh buku cerita tersebut adalah ....',
+    options: ['432', '422', '332', '442'],
+    answer: 0,
+    explanation: '24 × 18 = (24 × 10) + (24 × 8) = 240 + 192 = 432.'
+  },
+  {
+    no: 6,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Bilangan • Bilangan Cacah Sampai 10.000 • L2',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:19px; font-weight:800;">
+      648 : 6 = ....
+    </div>`,
+    question: 'Hasil operasi pembagian bilangan cacah di atas adalah ....',
+    options: ['108', '18', '118', '106'],
+    answer: 0,
+    explanation: '600 : 6 = 100, lalu 48 : 6 = 8. Jadi 648 : 6 = 100 + 8 = 108.'
+  },
+  {
+    no: 7,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Bilangan • Faktor dan Kelipatan • L1',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:20px; font-weight:800;">
+      Bilangan: 24
+    </div>`,
+    question: 'Semua <strong>faktor</strong> dari bilangan <strong>24</strong> secara lengkap dan benar adalah ....',
+    options: [
+      '1, 2, 3, 4, 6, 8, 12, dan 24',
+      '1, 2, 3, 4, 6, 12, dan 24',
+      '2, 3, 4, 6, 8, dan 12',
+      '1, 2, 4, 6, 8, dan 24'
+    ],
+    answer: 0,
+    explanation: 'Perkalian yang menghasilkan 24: 1×24, 2×12, 3×8, 4×6. Jadi semua faktor dari 24 adalah 1, 2, 3, 4, 6, 8, 12, dan 24.'
+  },
+  {
+    no: 8,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Bilangan • Faktor dan Kelipatan • L3',
+    stimulus: `<div class="stimulus-box">
+      <strong>Perhatikan empat pernyataan berikut tentang kelipatan dan faktor:</strong><br>
+      (1) Kelipatan 7 yang kurang dari 30 adalah 7, 14, 21, dan 28.<br>
+      (2) Bilangan 9 merupakan salah satu faktor dari 36.<br>
+      (3) Semua faktor dari 15 adalah 1, 3, 5, 10, dan 15.<br>
+      (4) Bilangan 48 merupakan kelipatan persekutuan dari 6 dan 8.
+    </div>`,
+    question: 'Hasil analisis pernyataan yang bernilai <strong>benar</strong> ditunjukkan oleh nomor ....',
+    options: [
+      '(1), (2), dan (4)',
+      '(1), (2), dan (3)',
+      '(2), (3), dan (4)',
+      '(1), (3), dan (4)'
+    ],
+    answer: 0,
+    explanation: 'Pernyataan (1) benar (7×1..7×4), (2) benar (36 : 9 = 4), (4) benar (48 = 6×8). Pernyataan (3) salah karena 10 bukan faktor dari 15.'
+  },
+  {
+    no: 9,
+    type: 'PG_KOMPLEKS',
+    typeLabel: 'Pilihan Ganda Kompleks (Pilih Lebih dari Satu)',
+    topic: 'Bilangan • Pecahan • L3',
+    stimulus: `<div class="stimulus-box">
+      <strong>Perhatikan pasangan perbandingan dua pecahan berikut:</strong><br>
+      Pilihlah <strong>semua pernyataan perbandingan pecahan yang BENAR</strong> (jawaban lebih dari satu, lalu klik tombol <em>Periksa Jawaban</em>)!
+    </div>`,
+    question: 'Manakah perbandingan dua pecahan berpenyebut berbeda di bawah ini yang bernilai <strong>BENAR</strong>?',
+    options: [
+      `${frac(3, 4)} &gt; ${frac(2, 3)}`,
+      `${frac(2, 5)} &gt; ${frac(1, 2)}`,
+      `${frac(3, 8)} &lt; ${frac(1, 2)}`,
+      `${frac(4, 6)} = ${frac(2, 3)}`
+    ],
+    answers: [0, 2, 3],
+    explanation: `Samakan penyebut atau kali silang: (A) ${frac(3,4)} = ${frac(9,12)} &gt; ${frac(2,3)} = ${frac(8,12)} (Benar); (B) ${frac(2,5)} = 0,4 &lt; ${frac(1,2)} = 0,5 (Salah); (C) ${frac(3,8)} &lt; ${frac(4,8)} (Benar); (D) ${frac(4,6)} disederhanakan bagi 2 menjadi ${frac(2,3)} (Benar).`
+  },
+  {
+    no: 10,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Bilangan • Pecahan • L2',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:22px;">
+      ${frac(3, 5)} &nbsp; .... &nbsp; ${frac(4, 7)}
+    </div>`,
+    question: 'Tanda perbandingan yang tepat untuk mengisi titik-titik di antara dua pecahan tersebut adalah ....',
+    options: ['>', '<', '=', '≥'],
+    answer: 0,
+    explanation: `Dengan perkalian silang: 3 × 7 = 21 dan 4 × 5 = 20. Karena 21 &gt; 20, maka ${frac(3, 5)} &gt; ${frac(4, 7)}.`
+  },
+  {
+    no: 11,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Bilangan • Pecahan • L1',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:22px;">
+      Pecahan: ${frac(3, 4)}
+    </div>`,
+    question: 'Pecahan di bawah ini yang <strong>senilai</strong> dengan ${frac(3, 4)} adalah ....',
+    options: [
+      `${frac(9, 12)}`,
+      `${frac(6, 12)}`,
+      `${frac(9, 16)}`,
+      `${frac(4, 3)}`
+    ],
+    answer: 0,
+    explanation: `Pembilang dan penyebut dikalikan bilangan yang sama (× 3): ${frac('3 × 3', '4 × 3')} = ${frac(9, 12)}.`
+  },
+  {
+    no: 12,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Bilangan • Pecahan • L1',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:22px;">
+      ${frac(7, 100)}
+    </div>`,
+    question: 'Bentuk pecahan desimal dari pecahan biasa ${frac(7, 100)} adalah ....',
+    options: ['0,07', '0,7', '0,70', '7,00'],
+    answer: 0,
+    explanation: `Penyebut 100 berarti terdapat 2 angka di belakang koma. Karena pembilangnya 7, maka ${frac(7, 100)} = 0,07.`
+  },
+  {
+    no: 13,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Bilangan • Pecahan • L1',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:22px; font-weight:800;">
+      0,45
+    </div>`,
+    question: 'Bilangan desimal <strong>0,45</strong> jika diubah ke dalam bentuk <strong>persen</strong> menjadi ....',
+    options: ['45%', '4,5%', '450%', '0,45%'],
+    answer: 0,
+    explanation: `0,45 = ${frac(45, 100)} = 45%.`
+  },
+  {
+    no: 14,
+    type: 'PG_KOMPLEKS',
+    typeLabel: 'Pilihan Ganda Kompleks (Pilih Lebih dari Satu)',
+    topic: 'Bilangan • Pecahan • L3',
+    stimulus: `<div class="stimulus-box">
+      <strong>Analisis Kesetaraan Bentuk Pecahan, Desimal, dan Persen:</strong><br>
+      Pilihlah <strong>semua pernyataan yang BENAR</strong> (jawaban lebih dari satu, lalu klik tombol <em>Periksa Jawaban</em>)!
+    </div>`,
+    question: 'Pernyataan manakah yang menunjukkan kesetaraan nilai yang <strong>BENAR</strong>?',
+    options: [
+      `${frac(3, 10)} = 0,3 = 30%`,
+      `${frac(1, 4)} = 0,25 = 25%`,
+      `${frac(2, 5)} = 0,25 = 20%`,
+      `${frac(3, 4)} = 0,75 = 75%`
+    ],
+    answers: [0, 1, 3],
+    explanation: `(A) ${frac(3,10)} = ${frac(30,100)} = 0,3 = 30% (Benar); (B) ${frac(1,4)} = ${frac(25,100)} = 0,25 = 25% (Benar); (C) ${frac(2,5)} = ${frac(40,100)} = 0,4 = 40%, bukan 20% (Salah); (D) ${frac(3,4)} = ${frac(75,100)} = 0,75 = 75% (Benar).`
+  },
+  {
+    no: 15,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Bilangan • Pecahan • L3',
+    stimulus: `<div class="stimulus-box">
+      <strong>Perhatikan tiga pernyataan berikut secara berurutan:</strong><br>
+      (1) Bentuk persen dari 0,6 adalah 60%.<br>
+      (2) Bentuk desimal dari 8% adalah 0,8.<br>
+      (3) Bentuk pecahan biasa paling sederhana dari 25% adalah ${frac(1, 4)}.
+    </div>`,
+    question: 'Urutan nilai kebenaran (<strong>Benar</strong> atau <strong>Salah</strong>) untuk pernyataan (1), (2), dan (3) secara berturut-turut adalah ....',
+    options: [
+      'Benar – Salah – Benar',
+      'Benar – Benar – Salah',
+      'Salah – Salah – Benar',
+      'Benar – Salah – Salah'
+    ],
+    answer: 0,
+    explanation: `(1) 0,6 = ${frac(60,100)} = 60% (Benar); (2) 8% = ${frac(8,100)} = 0,08, bukan 0,8 (Salah); (3) 25% = ${frac(25,100)} = ${frac(1,4)} (Benar). Jadi urutannya: Benar – Salah – Benar.`
+  },
+
+  // --- ISIAN SINGKAT (16 - 30) ---
+  {
+    no: 16,
+    type: 'ISIAN',
+    typeLabel: 'Isian Singkat',
+    topic: 'Bilangan • Bilangan Cacah Sampai 10.000 • L1',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-weight:700;">
+      "Sembilan ribu dua ratus lima puluh empat"
+    </div>`,
+    question: 'Tuliskan lambang bilangan cacah dari nama bilangan di atas!',
+    inputs: [{ label: 'Lambang bilangan (contoh: 1.234):', answers: ['9.254', '9254'] }],
+    explanation: 'Sembilan ribu (9.000) + dua ratus (200) + lima puluh (50) + empat (4) ditulis 9.254.'
+  },
+  {
+    no: 17,
+    type: 'ISIAN',
+    typeLabel: 'Isian Singkat',
+    topic: 'Bilangan • Bilangan Cacah Sampai 10.000 • L1',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:20px; font-weight:800;">
+      5.386 = .... + .... + .... + ....
+    </div>`,
+    question: 'Uraikan bilangan <strong>5.386</strong> ke dalam bentuk panjang berdasarkan nilai tempatnya pada masing-masing kotak!',
+    inputs: [
+      { label: 'Nilai ribuan:', answers: ['5.000', '5000'] },
+      { label: 'Nilai ratusan:', answers: ['300'] },
+      { label: 'Nilai puluhan:', answers: ['80'] },
+      { label: 'Nilai satuan:', answers: ['6'] }
+    ],
+    explanation: 'Bentuk panjang dari 5.386 berdasarkan nilai tempatnya adalah 5.000 + 300 + 80 + 6.'
+  },
+  {
+    no: 18,
+    type: 'ISIAN',
+    typeLabel: 'Isian Singkat',
+    topic: 'Bilangan • Bilangan Cacah Sampai 10.000 • L2',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:21px; font-weight:800;">
+      6.472
+    </div>`,
+    question: 'Hitunglah <strong>selisih nilai angka 6 dan angka 4</strong> pada bilangan 6.472 di atas!',
+    inputs: [{ label: 'Selisih nilai angka:', answers: ['5.600', '5600'] }],
+    explanation: 'Angka 6 menempati ribuan sehingga nilainya 6.000. Angka 4 menempati ratusan sehingga nilainya 400. Selisihnya = 6.000 − 400 = 5.600.'
+  },
+  {
+    no: 19,
+    type: 'ISIAN',
+    typeLabel: 'Isian Singkat',
+    topic: 'Bilangan • Bilangan Cacah Sampai 10.000 • L2',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:19px; font-weight:800;">
+      4.675 + 2.849 = ....
+    </div>`,
+    question: 'Hitunglah hasil penjumlahan bilangan cacah di atas!',
+    inputs: [{ label: 'Hasil penjumlahan:', answers: ['7.524', '7524'] }],
+    explanation: '4.675 + 2.849: satuan 5+9=14 (tulis 4 simpan 1), puluhan 1+7+4=12 (tulis 2 simpan 1), ratusan 1+6+8=15 (tulis 5 simpan 1), ribuan 1+4+2=7. Hasilnya 7.524.'
+  },
+  {
+    no: 20,
+    type: 'ISIAN',
+    typeLabel: 'Isian Singkat',
+    topic: 'Bilangan • Bilangan Cacah Sampai 10.000 • L2',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:19px; font-weight:800;">
+      36 × 15 = ....
+    </div>`,
+    question: 'Tentukan hasil perkalian bilangan di atas dengan akurat!',
+    inputs: [{ label: 'Hasil perkalian:', answers: ['540'] }],
+    explanation: '36 × 15 = (36 × 10) + (36 × 5) = 360 + 180 = 540.'
+  },
+  {
+    no: 21,
+    type: 'ISIAN',
+    typeLabel: 'Isian Singkat',
+    topic: 'Bilangan • Bilangan Cacah Sampai 10.000 • L2',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:19px; font-weight:800;">
+      864 : 8 = ....
+    </div>`,
+    question: 'Tentukan hasil pembagian bilangan di atas dengan akurat!',
+    inputs: [{ label: 'Hasil pembagian:', answers: ['108'] }],
+    explanation: '800 : 8 = 100 dan 64 : 8 = 8. Jadi 864 : 8 = 108.'
+  },
+  {
+    no: 22,
+    type: 'ISIAN',
+    typeLabel: 'Isian Singkat',
+    topic: 'Bilangan • Faktor dan Kelipatan • L1',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-weight:800;">
+      Faktor lengkap suatu bilangan adalah: 1, 2, 3, 6, 9, 18
+    </div>`,
+    question: 'Bilangan induk (bilangan utama) yang memiliki seluruh faktor pada kotak di atas adalah ....',
+    inputs: [{ label: 'Bilangan induk:', answers: ['18'] }],
+    explanation: 'Faktor terbesar dari suatu bilangan adalah bilangan itu sendiri (1 × 18 = 18, 2 × 9 = 18, 3 × 6 = 18). Jadi bilangan induknya adalah 18.'
+  },
+  {
+    no: 23,
+    type: 'ISIAN',
+    typeLabel: 'Isian Singkat',
+    topic: 'Bilangan • Faktor dan Kelipatan • L2',
+    stimulus: `<div class="stimulus-box">
+      Diketahui kelipatan bilangan <strong>6</strong>: 6, 12, 18, 24, 30, 36, 42, 48, ...
+    </div>`,
+    question: 'Sebutkan <strong>2 (dua) bilangan kelipatan 6</strong> yang terletak di antara <strong>25 dan 40</strong>!',
+    inputs: [
+      { label: 'Kelipatan 6 pertama (di antara 25 dan 40):', answers: ['30'] },
+      { label: 'Kelipatan 6 kedua (di antara 25 dan 40):', answers: ['36'] }
+    ],
+    explanation: 'Kelipatan 6 yang nilainya lebih dari 25 dan kurang dari 40 adalah 30 (6 × 5) dan 36 (6 × 6).'
+  },
+  {
+    no: 24,
+    type: 'ISIAN',
+    typeLabel: 'Isian Singkat',
+    topic: 'Bilangan • Pecahan • L2',
+    stimulus: `<div class="stimulus-box" style="text-align:center;">
+      <svg width="260" height="44" viewBox="0 0 260 44" style="max-width:100%;">
+        <rect x="2" y="4" width="25" height="36" fill="#F97316" stroke="#1E293B" stroke-width="2"/>
+        <rect x="27" y="4" width="25" height="36" fill="#F97316" stroke="#1E293B" stroke-width="2"/>
+        <rect x="52" y="4" width="25" height="36" fill="#F97316" stroke="#1E293B" stroke-width="2"/>
+        <rect x="77" y="4" width="25" height="36" fill="#F97316" stroke="#1E293B" stroke-width="2"/>
+        <rect x="102" y="4" width="25" height="36" fill="#F97316" stroke="#1E293B" stroke-width="2"/>
+        <rect x="127" y="4" width="25" height="36" fill="#F97316" stroke="#1E293B" stroke-width="2"/>
+        <rect x="152" y="4" width="25" height="36" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+        <rect x="177" y="4" width="25" height="36" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+        <rect x="202" y="4" width="25" height="36" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+        <rect x="227" y="4" width="25" height="36" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+      </svg>
+      <div style="font-size:12.5px; color:#475569; margin-top:4px;">(6 bagian diarsir dari 10 bagian sama besar)</div>
+    </div>`,
+    question: 'Nyatakan bagian yang diarsir pada gambar di atas ke dalam bentuk <strong>pecahan desimal persepuluhan</strong>!',
+    inputs: [{ label: 'Bentuk desimal (contoh: 0,5):', answers: ['0,6', '0.6'] }],
+    explanation: `Daerah yang diarsir menunjukkan pecahan ${frac(6, 10)}. Dalam bentuk desimal persepuluhan ditulis 0,6.`
+  },
+  {
+    no: 25,
+    type: 'ISIAN',
+    typeLabel: 'Isian Singkat',
+    topic: 'Bilangan • Pecahan • L2',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:22px;">
+      ${frac(1, 6)} &nbsp; .... &nbsp; ${frac(1, 9)}
+    </div>`,
+    question: 'Isilah titik-titik di atas dengan tanda perbandingan yang tepat (ketik <strong>&gt;</strong> atau <strong>&lt;</strong> atau <strong>=</strong>)!',
+    inputs: [{ label: 'Tanda perbandingan (> / < / =):', answers: ['>'] }],
+    explanation: `Untuk pecahan berpembilang 1, semakin kecil penyebutnya maka semakin besar nilai pecahannya. Karena 6 &lt; 9, maka ${frac(1, 6)} &gt; ${frac(1, 9)}.`
+  },
+  {
+    no: 26,
+    type: 'ISIAN',
+    typeLabel: 'Isian Singkat',
+    topic: 'Bilangan • Pecahan • L1',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:21px; font-weight:800;">
+      0,75
+    </div>`,
+    question: 'Ubahlah pecahan desimal <strong>0,75</strong> menjadi bentuk <strong>pecahan biasa paling sederhana</strong> (tulis dalam format <em>pembilang/penyebut</em>, contoh: 1/2)!',
+    inputs: [{ label: 'Pecahan biasa paling sederhana:', answers: ['3/4'] }],
+    explanation: `0,75 = ${frac(75, 100)}. Bagi pembilang dan penyebut dengan 25: ${frac('75 : 25', '100 : 25')} = ${frac(3, 4)} (3/4).`
+  },
+  {
+    no: 27,
+    type: 'ISIAN',
+    typeLabel: 'Isian Singkat',
+    topic: 'Bilangan • Pecahan • L1',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:21px; font-weight:800;">
+      0,35
+    </div>`,
+    question: 'Ubahlah pecahan desimal <strong>0,35</strong> ke dalam bentuk <strong>persen</strong>!',
+    inputs: [{ label: 'Bentuk persen (contoh: 20%):', answers: ['35%', '35 %'] }],
+    explanation: `0,35 = ${frac(35, 100)} = 35%.`
+  },
+  {
+    no: 28,
+    type: 'ISIAN',
+    typeLabel: 'Isian Singkat',
+    topic: 'Bilangan • Pecahan • L2',
+    stimulus: `<div class="stimulus-box">
+      Ibu memotong sebuah kue bolu menjadi 8 bagian sama besar. <strong>Andi</strong> mendapat ${frac(3, 8)} bagian, <strong>Budi</strong> mendapat ${frac(2, 8)} bagian, dan <strong>Citra</strong> mendapat ${frac(1, 8)} bagian.
+    </div>`,
+    question: 'Siapakah anak yang menerima bagian kue <strong>paling kecil</strong>?',
+    inputs: [{ label: 'Nama anak:', answers: ['citra'] }],
+    explanation: `Karena penyebut ketiga pecahan sama (8), bandingkan pembilangnya: 1 &lt; 2 &lt; 3. Bagian ${frac(1, 8)} adalah yang paling kecil, yaitu milik Citra.`
+  },
+  {
+    no: 29,
+    type: 'ISIAN',
+    typeLabel: 'Isian Singkat',
+    topic: 'Bilangan • Pecahan • L2',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:22px;">
+      ${frac(12, 18)}
+    </div>`,
+    question: 'Tentukan bentuk <strong>pecahan paling sederhana</strong> dari ${frac(12, 18)} dengan membagi pembilang dan penyebutnya menggunakan FPB (tulis format <em>pembilang/penyebut</em>)!',
+    inputs: [{ label: 'Pecahan paling sederhana:', answers: ['2/3'] }],
+    explanation: `FPB dari 12 dan 18 adalah 6. Bagi pembilang dan penyebut dengan 6: ${frac('12 : 6', '18 : 6')} = ${frac(2, 3)} (2/3).`
+  },
+  {
+    no: 30,
+    type: 'ISIAN',
+    typeLabel: 'Isian Singkat',
+    topic: 'Bilangan • Pecahan • L2',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:22px;">
+      ${frac(4, 7)} = ${frac('n', 28)}
+    </div>`,
+    question: 'Tentukan nilai <strong>n</strong> yang tepat agar kedua pecahan di atas senilai!',
+    inputs: [{ label: 'Nilai n:', answers: ['16'] }],
+    explanation: `Penyebut 7 dikalikan 4 menjadi 28 (7 × 4 = 28). Maka pembilang juga dikalikan 4: n = 4 × 4 = 16.`
+  },
+
+  // --- URAIAN (31 - 35) ---
+  {
+    no: 31,
+    type: 'URAIAN',
+    typeLabel: 'Uraian',
+    topic: 'Bilangan • Bilangan Cacah Sampai 10.000 • L1',
+    stimulus: `<div class="stimulus-box">
+      <strong>Perhatikan tiga nama bilangan berikut:</strong><br>
+      a. Empat ribu tujuh ratus delapan puluh dua<br>
+      b. Tujuh ribu sembilan puluh lima<br>
+      c. Sembilan ribu enam ratus tiga
+    </div>`,
+    question: 'Tuliskan <strong>masing-masing lambang bilangan</strong> secara tepat pada 3 kotak di bawah ini!',
+    inputs: [
+      { label: 'a. Empat ribu tujuh ratus delapan puluh dua:', answers: ['4.782', '4782'] },
+      { label: 'b. Tujuh ribu sembilan puluh lima:', answers: ['7.095', '7095'] },
+      { label: 'c. Sembilan ribu enam ratus tiga:', answers: ['9.603', '9603'] }
+    ],
+    explanation: 'a. 4.782; b. 7.095 (nilai ratusan kosong diisi angka 0); c. 9.603 (nilai puluhan kosong diisi angka 0).'
+  },
+  {
+    no: 32,
+    type: 'URAIAN',
+    typeLabel: 'Uraian',
+    topic: 'Bilangan • Bilangan Cacah Sampai 10.000 • L2',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:19px; font-weight:800;">
+      2.435 + 1.352 = ....
+    </div>`,
+    question: 'Hitunglah hasil penjumlahan <strong>2.435 + 1.352</strong> menggunakan metode <strong>cara susun panjang</strong> berdasarkan nilai tempatnya secara runtut!',
+    inputs: [
+      { label: 'Langkah 1 - Uraian panjang 2.435 (contoh: 2000 + 400 + 30 + 5):', keywordMatch: ['2000', '2.000'] },
+      { label: 'Langkah 2 - Uraian panjang 1.352 (contoh: 1000 + 300 + 50 + 2):', keywordMatch: ['1000', '1.000'] },
+      { label: 'Langkah 3 - Hasil penjumlahan tiap nilai tempat (contoh: 3000 + 700 + 80 + 7):', keywordMatch: ['3000', '3.000'] },
+      { label: 'Langkah 4 - Hasil akhir:', answers: ['3.787', '3787'] }
+    ],
+    explanation: 'Cara susun panjang:<br>2.435 = 2.000 + 400 + 30 + 5<br>1.352 = 1.000 + 300 + 50 + 2<br>-------------------------------- +<br>= 3.000 + 700 + 80 + 7 = 3.787.'
+  },
+  {
+    no: 33,
+    type: 'URAIAN',
+    typeLabel: 'Uraian',
+    topic: 'Bilangan • Kelipatan dan Faktor • L1',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:20px; font-weight:800;">
+      Bilangan: 12
+    </div>`,
+    question: 'Tentukan <strong>5 kelipatan pertama</strong> dan <strong>semua faktor</strong> dari bilangan <strong>12</strong> secara lengkap dan terstruktur!',
+    inputs: [
+      { label: '1. Lima kelipatan pertama dari 12 (pisahkan dengan koma):', keywordMatch: ['12', '24', '36', '48', '60'] },
+      { label: '2. Semua faktor dari 12 (pisahkan dengan koma):', keywordMatch: ['1', '2', '3', '4', '6', '12'] }
+    ],
+    explanation: '• Lima kelipatan pertama dari 12 adalah: 12, 24, 36, 48, 60.<br>• Semua faktor dari 12 adalah: 1, 2, 3, 4, 6, 12 (karena 1×12=12, 2×6=12, 3×4=12).'
+  },
+  {
+    no: 34,
+    type: 'URAIAN',
+    typeLabel: 'Uraian',
+    topic: 'Bilangan • Pecahan • L2',
+    stimulus: `<div class="stimulus-box">
+      <strong>Perhatikan dua kelompok pecahan berikut:</strong><br>
+      <strong>Bagian A (Pembilang satu):</strong> ${frac(1, 3)}, ${frac(1, 8)}, ${frac(1, 2)}, ${frac(1, 5)}<br><br>
+      <strong>Bagian B (Penyebut sama):</strong> ${frac(5, 9)}, ${frac(2, 9)}, ${frac(7, 9)}, ${frac(4, 9)}
+    </div>`,
+    question: 'Urutkan masing-masing kelompok pecahan di atas dari yang <strong>terkecil ke terbesar</strong> dengan benar (tulis dengan garis miring, contoh: 1/4, 1/3, 1/2)!',
+    inputs: [
+      { label: 'Urutan Bagian A (terkecil ke terbesar):', answers: ['1/8, 1/5, 1/3, 1/2', '1/8,1/5,1/3,1/2', '1/8 - 1/5 - 1/3 - 1/2'] },
+      { label: 'Urutan Bagian B (terkecil ke terbesar):', answers: ['2/9, 4/9, 5/9, 7/9', '2/9,4/9,5/9,7/9', '2/9 - 4/9 - 5/9 - 7/9'] }
+    ],
+    explanation: `• Bagian A (pembilang sama = 1, penyebut makin besar nilai makin kecil): ${frac(1,8)}, ${frac(1,5)}, ${frac(1,3)}, ${frac(1,2)}.<br>• Bagian B (penyebut sama = 9, urutkan pembilang dari kecil): ${frac(2,9)}, ${frac(4,9)}, ${frac(5,9)}, ${frac(7,9)}.`
+  },
+  {
+    no: 35,
+    type: 'URAIAN',
+    typeLabel: 'Uraian',
+    topic: 'Bilangan • Pecahan • L3',
+    stimulus: `<div class="stimulus-box" style="text-align:center; font-size:22px;">
+      Pecahan: ${frac(3, 5)}
+    </div>`,
+    question: 'Ubahlah pecahan ${frac(3, 5)} ke dalam <strong>bentuk pecahan desimal</strong> dan <strong>bentuk persen</strong> secara tepat!',
+    inputs: [
+      { label: '1. Bentuk pecahan desimal (contoh: 0,5):', answers: ['0,6', '0.6', '0,60', '0.60'] },
+      { label: '2. Bentuk persen (contoh: 50%):', answers: ['60%', '60 %'] }
+    ],
+    explanation: `Ubah penyebut menjadi 100 dengan mengalikan pembilang dan penyebut dengan 20: ${frac('3 × 20', '5 × 20')} = ${frac(60, 100)}.<br>• Bentuk desimal = 0,6<br>• Bentuk persen = 60%`
+  }
+];
+
+// ================= STATE APLIKASI =================
+let studentName = '';
+let studentClass = '';
+let currentIdx = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let isChecked = new Array(questions.length).fill(false);
+let isCorrectArr = new Array(questions.length).fill(false);
+let timeRemaining = 120 * 60; // 120 menit (02:00:00)
+let timerInterval = null;
+
+// ================= FUNGSI UTAMA =================
+function startQuiz() {
+  const nameInput = document.getElementById('input-nama').value.trim();
+  const classInput = document.getElementById('input-kelas').value.trim();
+
+  if (!nameInput) {
+    alert('Silakan isi Nama Lengkap terlebih dahulu!');
+    document.getElementById('input-nama').focus();
+    return;
+  }
+  if (!classInput) {
+    alert('Silakan isi Kelas terlebih dahulu!');
+    document.getElementById('input-kelas').focus();
+    return;
+  }
+
+  initAudio();
+  studentName = nameInput;
+  studentClass = classInput;
+
+  document.getElementById('disp-nama').textContent = studentName;
+  document.getElementById('disp-kelas').textContent = 'Kelas ' + studentClass;
+
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+
+  startTimer();
+  renderQuestion();
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeRemaining--;
+    updateTimerDisplay();
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert('Waktu 120 menit telah habis! Jawaban akan dikumpulkan secara otomatis.');
+      finishQuiz();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const hrs = Math.floor(timeRemaining / 3600);
+  const mins = Math.floor((timeRemaining % 3600) / 60);
+  const secs = timeRemaining % 60;
+  const formatted =
+    String(hrs).padStart(2, '0') + ':' +
+    String(mins).padStart(2, '0') + ':' +
+    String(secs).padStart(2, '0');
+  const el = document.getElementById('timer-display');
+  el.textContent = formatted;
+  if (timeRemaining <= 300) {
+    el.classList.add('warning');
+  }
+}
+
+function renderQuestion() {
+  const q = questions[currentIdx];
+  const container = document.getElementById('question-container');
+  const checked = isChecked[currentIdx];
+
+  let html = `
+    <div class="q-meta">
+      <span class="q-num-badge">Soal No. ${q.no} / ${questions.length}</span>
+      <span class="q-type-badge">${q.typeLabel}</span>
+    </div>
+    <div class="q-topic-tag">📌 Materi: ${q.topic}</div>
+    ${q.stimulus ? q.stimulus : ''}
+    <div class="q-text">${q.question}</div>
+  `;
+
+  if (q.type === 'PG') {
+    const letters = ['A', 'B', 'C', 'D'];
+    html += `<div class="options-list">`;
+    q.options.forEach((opt, i) => {
+      let cls = 'option-btn';
+      if (checked) {
+        if (i === q.answer) cls += ' correct';
+        else if (userAnswers[currentIdx] === i) cls += ' wrong';
+      }
+      html += `
+        <button class="${cls}" ${checked ? 'disabled' : ''} onclick="selectPG(${i})">
+          <span class="opt-letter">${letters[i]}</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    });
+    html += `</div>`;
+  }
+  else if (q.type === 'PG_KOMPLEKS') {
+    const letters = ['A', 'B', 'C', 'D'];
+    const selectedSet = new Set(userAnswers[currentIdx] || []);
+    html += `<div class="options-list">`;
+    q.options.forEach((opt, i) => {
+      let cls = 'option-btn';
+      if (!checked && selectedSet.has(i)) {
+        cls += ' selected';
+      } else if (checked) {
+        if (q.answers.includes(i)) cls += ' correct';
+        else if (selectedSet.has(i)) cls += ' wrong';
+      }
+      html += `
+        <button class="${cls}" ${checked ? 'disabled' : ''} onclick="togglePGKompleks(${i})">
+          <span class="opt-letter">${selectedSet.has(i) && !checked ? '✓' : letters[i]}</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    });
+    html += `</div>`;
+    if (!checked) {
+      html += `<button class="btn-check" onclick="submitPGKompleks()">✔️ Periksa Jawaban Pilihan Ganda Kompleks</button>`;
+    }
+  }
+  else if (q.type === 'ISIAN' || q.type === 'URAIAN') {
+    const savedVals = userAnswers[currentIdx] || [];
+    html += `<div class="text-inputs-wrap">`;
+    q.inputs.forEach((inp, i) => {
+      const val = savedVals[i] ? savedVals[i].replace(/"/g, '&quot;') : '';
+      html += `
+        <div class="input-row">
+          <label>${inp.label}</label>
+          <input type="text" id="text-inp-${i}" class="answer-input" value="${val}"
+                 placeholder="Ketik jawabanmu di sini..."
+                 ${checked ? 'disabled' : ''} autocomplete="off">
+        </div>
+      `;
+    });
+    html += `</div>`;
+
+    if (!checked) {
+      html += `<button class="btn-check" onclick="submitTextInputs()">✔️ Periksa Jawaban</button>`;
+    }
+  }
+
+  // KOTAK UMPAN BALIK LANGSUNG
+  if (checked) {
+    const ok = isCorrectArr[currentIdx];
+    html += `
+      <div class="feedback-box ${ok ? 'correct' : 'wrong'}">
+        <div class="fb-title">
+          ${ok ? '🎉 JAWABAN BENAR!' : '❌ JAWABAN SALAH!'}
+        </div>
+        <div class="fb-exp">
+          <strong>Pembahasan:</strong> ${q.explanation}
+        </div>
+      </div>
+    `;
+  }
+
+  container.innerHTML = html;
+  updateNavButtons();
+  updateAnsweredCount();
+}
+
+// ================= LOGIKA PENILAIAN =================
+function selectPG(optIdx) {
+  if (isChecked[currentIdx]) return;
+  const q = questions[currentIdx];
+  userAnswers[currentIdx] = optIdx;
+  isChecked[currentIdx] = true;
+  const ok = (optIdx === q.answer);
+  isCorrectArr[currentIdx] = ok;
+  playSound(ok);
+  renderQuestion();
+}
+
+function togglePGKompleks(optIdx) {
+  if (isChecked[currentIdx]) return;
+  let arr = userAnswers[currentIdx] || [];
+  if (arr.includes(optIdx)) {
+    arr = arr.filter(x => x !== optIdx);
+  } else {
+    arr.push(optIdx);
+  }
+  userAnswers[currentIdx] = arr;
+  renderQuestion();
+}
+
+function submitPGKompleks() {
+  const q = questions[currentIdx];
+  const arr = (userAnswers[currentIdx] || []).slice().sort((a, b) => a - b);
+  if (arr.length === 0) {
+    alert('Pilih minimal satu pernyataan terlebih dahulu!');
+    return;
+  }
+  const target = q.answers.slice().sort((a, b) => a - b);
+  const ok = (arr.length === target.length && arr.every((v, i) => v === target[i]));
+  isChecked[currentIdx] = true;
+  isCorrectArr[currentIdx] = ok;
+  playSound(ok);
+  renderQuestion();
+}
+
+function normalizeStr(s) {
+  return s.toLowerCase().trim()
+    .replace(/\s+/g, ' ');
+}
+
+function submitTextInputs() {
+  const q = questions[currentIdx];
+  const vals = [];
+  for (let i = 0; i < q.inputs.length; i++) {
+    const v = document.getElementById(`text-inp-${i}`).value.trim();
+    if (!v) {
+      alert('Silakan isi semua kotak jawaban sebelum memeriksa!');
+      document.getElementById(`text-inp-${i}`).focus();
+      return;
+    }
+    vals.push(v);
+  }
+
+  userAnswers[currentIdx] = vals;
+  isChecked[currentIdx] = true;
+
+  let ok = true;
+  for (let i = 0; i < q.inputs.length; i++) {
+    const inp = q.inputs[i];
+    const normUser = normalizeStr(vals[i]);
+
+    if (inp.keywordMatch) {
+      const matched = inp.keywordMatch.some(kw => normUser.includes(normalizeStr(kw)));
+      if (!matched) {
+        ok = false;
+        break;
+      }
+    } else {
+      const validList = inp.answers.map(a => normalizeStr(a));
+      const noSpaceUser = normUser.replace(/\s+/g, '');
+      const validNoSpace = validList.map(a => a.replace(/\s+/g, ''));
+      if (!validList.includes(normUser) && !validNoSpace.includes(noSpaceUser)) {
+        ok = false;
+        break;
+      }
+    }
+  }
+
+  isCorrectArr[currentIdx] = ok;
+  playSound(ok);
+  renderQuestion();
+}
+
+// ================= NAVIGASI & PETA SOAL =================
+function prevQuestion() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function nextQuestion() {
+  if (currentIdx < questions.length - 1) {
+    currentIdx++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    openConfirm();
+  }
+}
+
+function updateNavButtons() {
+  document.getElementById('btn-prev').disabled = (currentIdx === 0);
+  const nextBtn = document.getElementById('btn-next');
+  if (currentIdx === questions.length - 1) {
+    nextBtn.innerHTML = 'Selesai 🏁';
+  } else {
+    nextBtn.innerHTML = 'Berikutnya ➡️';
+  }
+}
+
+function updateAnsweredCount() {
+  const count = isChecked.filter(Boolean).length;
+  document.getElementById('answered-count').textContent = count;
+}
+
+function openMap() {
+  const grid = document.getElementById('map-grid');
+  grid.innerHTML = '';
+  questions.forEach((q, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'map-item';
+    if (idx === currentIdx) btn.classList.add('current');
+    if (isChecked[idx]) {
+      btn.classList.add(isCorrectArr[idx] ? 'answered-correct' : 'answered-wrong');
+    }
+    btn.textContent = q.no;
+    btn.onclick = () => {
+      currentIdx = idx;
+      closeMap();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    grid.appendChild(btn);
+  });
+  document.getElementById('map-modal').classList.add('open');
+}
+
+function closeMap() {
+  document.getElementById('map-modal').classList.remove('open');
+}
+
+// ================= KONFIRMASI & HALAMAN HASIL =================
+function openConfirm() {
+  const unanswered = isChecked.filter(v => !v).length;
+  const noteEl = document.getElementById('unanswered-note');
+  if (unanswered > 0) {
+    noteEl.textContent = `⚠️ Masih ada ${unanswered} soal yang belum diperiksa/dijawab.`;
+  } else {
+    noteEl.textContent = `✅ Semua 35 soal sudah dikerjakan!`;
+  }
+  document.getElementById('confirm-modal').classList.add('open');
+}
+
+function closeConfirm() {
+  document.getElementById('confirm-modal').classList.remove('open');
+}
+
+function finishQuiz() {
+  closeConfirm();
+  clearInterval(timerInterval);
+
+  const totalBenar = isCorrectArr.filter(Boolean).length;
+  const totalSalah = questions.length - totalBenar;
+  const nilaiAkhir = Math.round((totalBenar / questions.length) * 100);
+
+  document.getElementById('res-nama').textContent = studentName;
+  document.getElementById('res-kelas').textContent = studentClass;
+  document.getElementById('final-score').textContent = nilaiAkhir;
+  document.getElementById('res-benar').textContent = totalBenar;
+  document.getElementById('res-salah').textContent = totalSalah;
+
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  buildFullReview();
+}
+
+function buildFullReview() {
+  const list = document.getElementById('full-review-container');
+  const letters = ['A', 'B', 'C', 'D'];
+  let html = '';
+  questions.forEach((q, idx) => {
+    const ok = isCorrectArr[idx];
+    const answered = isChecked[idx];
+    let userAnsText = '<em style="color:#94A3B8;">Belum dijawab</em>';
+
+    if (answered) {
+      if (q.type === 'PG') {
+        userAnsText = `${letters[userAnswers[idx]]}. ${q.options[userAnswers[idx]]}`;
+      } else if (q.type === 'PG_KOMPLEKS') {
+        userAnsText = (userAnswers[idx] || []).map(i => `${letters[i]}. ${q.options[i]}`).join(' | ');
+      } else {
+        userAnsText = userAnswers[idx].join(' | ');
+      }
+    }
+
+    html += `
+      <div class="review-item ${ok ? 'ok' : 'no'}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="font-size:14px;">Soal No. ${q.no} (${q.typeLabel})</strong>
+          <span style="font-size:12px;font-weight:800;color:${ok ? 'var(--success)' : 'var(--danger)'};">
+            ${ok ? '✔️ BENAR' : '❌ SALAH'}
+          </span>
+        </div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:6px;">${q.question}</div>
+        <div style="font-size:13px;margin-bottom:4px;"><strong>Jawabanmu:</strong> ${userAnsText}</div>
+        <div style="font-size:13px;color:#334155;background:#F8FAFC;padding:8px 10px;border-radius:10px;">
+          <strong>Pembahasan:</strong> ${q.explanation}
+        </div>
+      </div>
+    `;
+  });
+  list.innerHTML = html;
+}
+
+function toggleReview() {
+  const el = document.getElementById('full-review-container');
+  el.classList.toggle('hidden');
+}
+</script>
+</body>
+</html>
